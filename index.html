@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Health Guardian – Next-Gen Healthcare & Emergency Platform</title>
+  <meta name="description" content="AI-powered healthcare platform for instant symptom checking, doctor allocation, medicine delivery, live vitals tracking, and 24/7 emergency SOS support.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-heart">
+      <i class="fa-solid fa-heart-pulse"></i>
+    </div>
+    <h3 style="font-weight: 700; font-size: 1.4rem;">AI HEALTH GUARDIAN</h3>
+    <div class="loader-bar">
+      <div class="loader-fill" id="loader-fill"></div>
+    </div>
+    <span style="font-size: 0.85rem; color: var(--text-secondary);" id="loader-percent">Initializing Neural Medical Engine 0%</span>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Background Particle & Canvas Effects -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="gradient-glow-sphere glow-1"></div>
+  <div class="gradient-glow-sphere glow-2"></div>
+  <div class="gradient-glow-sphere glow-3"></div>
+
+  <!-- ==========================================
+       STICKY NAVBAR
+       ========================================== -->
+  <nav class="navbar" id="main-navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <span>AI Health <span class="text-gradient">Guardian</span></span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#symptoms" class="nav-link">Symptom Scanner</a></li>
+        <li><a href="#emergency" class="nav-link">Emergency SOS</a></li>
+        <li><a href="#doctors" class="nav-link">Doctors</a></li>
+        <li><a href="#medicines" class="nav-link">Pharmacy</a></li>
+        <li><a href="#labs" class="nav-link">Lab Tests</a></li>
+        <li><a href="#dashboard" class="nav-link">Vitals</a></li>
+        <li><a href="#knowledge" class="nav-link">Hub</a></li>
+        <li><a href="#coach" class="nav-link">AI Coach</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Digital Medical ID Button -->
+        <button class="theme-toggle-btn" onclick="openHealthCardModal()" title="Digital Medical ID Pass">
+          <i class="fa-solid fa-id-card"></i>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Mode">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+
+        <!-- Cart Button -->
+        <button class="theme-toggle-btn cart-trigger-badge" id="cart-drawer-toggle" title="View Pharmacy Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+
+        <!-- Emergency SOS Navbar Quick Action -->
+        <button class="btn btn-emergency btn-sm" onclick="triggerSOSModal()">
+          <i class="fa-solid fa-triangle-exclamation"></i> SOS
+        </button>
+
+        <div class="mobile-nav-toggle" id="mobile-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       1. HERO SECTION
+       ========================================== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>Next-Gen AI Healthcare Ecosystem</span>
+        </div>
+        <h1 class="hero-title">
+          AI Health <span class="text-gradient">Guardian</span>
+        </h1>
+        <p class="section-subtitle" style="font-size: 1.35rem; font-weight: 600; color: var(--secondary); margin-bottom: 0.75rem;">
+          Your Personal AI Healthcare & Emergency Assistant
+        </p>
+        <p class="hero-description">
+          Get instant health guidance, connect with top-tier doctors via tele-video call, order prescription medicines, and access 24/7 emergency care through a single neural platform.
+        </p>
+        <div class="hero-cta">
+          <a href="#symptoms" class="btn btn-primary">
+            <i class="fa-solid fa-stethoscope"></i> Check Symptoms
+          </a>
+          <button class="btn btn-emergency" onclick="triggerSOSModal()">
+            <i class="fa-solid fa-truck-medical"></i> Emergency SOS
+          </button>
+          <button class="btn btn-secondary" onclick="openVideoCallModal('Dr. Sarah Jenkins', 'General Physician')">
+            <i class="fa-solid fa-video" style="color:var(--secondary);"></i> Live Demo Call
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Floating Healthcare 3D Icons -->
+        <div class="floating-icon icon-pos-1"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="floating-icon icon-pos-2"><i class="fa-solid fa-capsules"></i></div>
+        <div class="floating-icon icon-pos-3"><i class="fa-solid fa-user-doctor"></i></div>
+
+        <!-- Dashboard Live Preview Card -->
+        <div class="glass-card dashboard-preview-card">
+          <div class="card-header-mini">
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+              <i class="fa-solid fa-brain text-gradient" style="font-size: 1.2rem;"></i>
+              <span style="font-weight: 700; font-size: 0.95rem;">Neural Health Monitor</span>
+            </div>
+            <div class="ai-status-tag">
+              <span class="pulse-dot"></span> Live Syncing
+            </div>
+          </div>
+
+          <div class="hero-vitals-grid">
+            <div class="mini-vital-box">
+              <div class="vital-label"><i class="fa-solid fa-heartbeat" style="color:#EF4444;"></i> Heart Rate</div>
+              <div class="vital-val" id="hero-hr-val">72 <span style="font-size:0.8rem; font-weight:400;">BPM</span></div>
+            </div>
+            <div class="mini-vital-box">
+              <div class="vital-label"><i class="fa-solid fa-lungs" style="color:#06B6D4;"></i> Oxygen (SpO2)</div>
+              <div class="vital-val" id="hero-spo2-val">99%</div>
+            </div>
+            <div class="mini-vital-box">
+              <div class="vital-label"><i class="fa-solid fa-droplet" style="color:#2563EB;"></i> Blood Pressure</div>
+              <div class="vital-val">120/80</div>
+            </div>
+            <div class="mini-vital-box">
+              <div class="vital-label"><i class="fa-solid fa-bed" style="color:#8B5CF6;"></i> Sleep Score</div>
+              <div class="vital-val">92/100</div>
+            </div>
+          </div>
+
+          <!-- Animated ECG Waveform Canvas -->
+          <svg class="wave-graph" viewBox="0 0 500 80">
+            <path d="M0,40 Q30,40 50,40 T90,40 T100,10 T110,70 T120,20 T130,40 T200,40 T250,40 T260,5 T270,75 T280,30 T290,40 T350,40 T400,40 T410,15 T420,65 T430,40 T500,40" />
+          </svg>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.85rem; font-size: 0.85rem; color: var(--text-secondary);">
+            <span><i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i> AI Guardian Active</span>
+            <span>Risk Score: <strong style="color:var(--accent);">0.04 (Optimal)</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       2. PLATFORM STATISTICS
+       ========================================== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="glass-card stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-number" data-target="1000000">0</div>
+          <div class="stat-label">Active Users Served</div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-user-md"></i></div>
+          <div class="stat-number" data-target="50000">0</div>
+          <div class="stat-label">Verified Specialists</div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-store"></i></div>
+          <div class="stat-number" data-target="10000">0</div>
+          <div class="stat-label">Partner Pharmacies</div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon" style="color: var(--emergency);"><i class="fa-solid fa-truck-medical"></i></div>
+          <div class="stat-number" style="color: var(--emergency);">24/7</div>
+          <div class="stat-label">Emergency SOS Response</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. AI SYMPTOM CHECKER & INTERACTIVE BODY MAP
+       ========================================== -->
+  <section class="section-padding" id="symptoms">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-robot"></i> Intelligent Diagnosis</div>
+        <h2 class="section-title">AI Symptom & Interactive Anatomy Scanner</h2>
+        <p class="section-subtitle">Select a body part on the interactive anatomy map or type/speak your symptoms to trigger immediate neural diagnosis.</p>
+      </div>
+
+      <div class="glass-card symptom-checker-card">
+        <div class="symptom-checker-layout">
+          
+          <!-- Interactive Anatomy Body Map -->
+          <div class="body-map-container">
+            <h4 style="font-weight: 700; margin-bottom: 0.5rem; font-size: 0.95rem;"><i class="fa-solid fa-child-reaching" style="color:var(--primary);"></i> Touch Anatomy Scanner</h4>
+            <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1.25rem;">Tap body region to scan symptoms</p>
+
+            <div class="body-svg-wrapper">
+              <!-- Futuristic Body SVG Silhouette -->
+              <svg viewBox="0 0 100 200" style="width:100%; height:100%; fill:none; stroke:var(--primary); stroke-width:1.5; opacity:0.3;">
+                <circle cx="50" cy="20" r="14" />
+                <path d="M30 40 L70 40 L65 100 L35 100 Z" />
+                <path d="M25 42 L10 90 M75 42 L90 90" />
+                <path d="M40 100 L35 180 M60 100 L65 180" />
+              </svg>
+
+              <!-- Clickable Body Part Nodes -->
+              <button class="body-part-btn part-head" onclick="selectBodyPart('Head / Brain', 'Throbbing migraine, dizziness, or head pressure')">🧠 Head</button>
+              <button class="body-part-btn part-chest" onclick="selectBodyPart('Chest / Heart', 'Chest tightness, palpitations, or shortness of breath')">🫀 Chest</button>
+              <button class="body-part-btn part-abdomen" onclick="selectBodyPart('Abdomen / Stomach', 'Stomach cramps, nausea, or digestive discomfort')">🤢 Abdomen</button>
+              <button class="body-part-btn part-arms" onclick="selectBodyPart('Joints / Arms', 'Joint stiffness, numbness, or muscle pain')">💪 Joint/Arm</button>
+              <button class="body-part-btn part-legs" onclick="selectBodyPart('Legs / Fleet', 'Leg fatigue, swelling, or knee ligament pain')">🦵 Legs</button>
+            </div>
+          </div>
+
+          <!-- Symptom Input & Results -->
+          <div>
+            <div class="symptom-input-wrapper">
+              <input type="text" class="symptom-input" id="symptom-input" placeholder="e.g. I have a high fever, throbbing headache, and mild body chills..." autocomplete="off">
+              <button class="voice-input-btn" id="symptom-voice-btn" onclick="startVoiceInput('symptom-input', 'symptom-voice-btn')" title="Voice Symptom Input">
+                <i class="fa-solid fa-microphone"></i>
+              </button>
+              <button class="btn btn-primary analyze-btn" id="analyze-btn">
+                <i class="fa-solid fa-magnifying-glass"></i> Analyze
+              </button>
+            </div>
+
+            <div class="quick-tags-label">Quick Symptom Tags:</div>
+            <div class="quick-tags-container">
+              <button class="tag-chip" onclick="setSymptom('Fever and severe headache')">🔥 Fever & Headache</button>
+              <button class="tag-chip" onclick="setSymptom('Chest tightness and shortness of breath')">🫀 Chest Pain / Breathing</button>
+              <button class="tag-chip" onclick="setSymptom('Skin rash and itching on arms')">🧴 Skin Rash</button>
+              <button class="tag-chip" onclick="setSymptom('Joint pain and morning stiffness')">🦴 Joint Pain</button>
+              <button class="tag-chip" onclick="setSymptom('Nausea and stomach cramps')">🤢 Stomach Cramps</button>
+            </div>
+
+            <!-- AI Output Results Area -->
+            <div class="symptom-result-area" id="symptom-result-area">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                <div>
+                  <h3 style="font-size: 1.35rem; font-weight: 700;">AI Symptom Evaluation Report</h3>
+                  <p style="font-size: 0.875rem; color: var(--text-secondary);" id="selected-part-label">Generated based on clinical NLP classification</p>
+                </div>
+                <div id="ai-accuracy-tag" class="ai-status-tag" style="background: var(--primary-light); color: var(--primary);">
+                  <i class="fa-solid fa-circle-check"></i> 96.4% Neural Confidence
+                </div>
+              </div>
+
+              <div class="risk-cards-grid">
+                <!-- Low Risk Card -->
+                <div class="risk-card low" id="card-low-risk">
+                  <span class="risk-badge">Low Severity</span>
+                  <h4 class="risk-title">Mild Viral Condition</h4>
+                  <p class="risk-desc">Likely common flu or fatigue. Rest, hydration, and OTC analgesics recommended.</p>
+                  <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                    <i class="fa-solid fa-user-doctor" style="color: var(--accent);"></i> Suggested: General Physician
+                  </div>
+                  <a href="#doctors" class="btn btn-secondary btn-sm" style="width: 100%;">Consult Doctor</a>
+                </div>
+
+                <!-- Moderate Risk Card -->
+                <div class="risk-card moderate" id="card-mod-risk">
+                  <span class="risk-badge">Moderate Severity</span>
+                  <h4 class="risk-title">Migraine / Infection</h4>
+                  <p class="risk-desc">Requires medical evaluation within 24 hours. Monitor temperature and avoid exertion.</p>
+                  <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                    <i class="fa-solid fa-user-doctor" style="color: var(--warning);"></i> Suggested: Neurologist / Specialist
+                  </div>
+                  <a href="#doctors" class="btn btn-secondary btn-sm" style="width: 100%;">Book Priority Slot</a>
+                </div>
+
+                <!-- High Risk Card -->
+                <div class="risk-card high" id="card-high-risk">
+                  <span class="risk-badge">High Emergency Risk</span>
+                  <h4 class="risk-title">Acute Emergency Caution</h4>
+                  <p class="risk-desc">Potential cardiovascular or acute respiratory stress. Do not delay emergency care.</p>
+                  <div style="font-size: 0.85rem; color: var(--emergency); margin-bottom: 1rem; font-weight:600;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Immediate SOS Dispatch Needed
+                  </div>
+                  <button class="btn btn-emergency btn-sm" style="width: 100%;" onclick="triggerSOSModal()">Trigger Emergency SOS</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. EMERGENCY RESPONSE CENTER
+       ========================================== -->
+  <section class="section-padding" id="emergency">
+    <div class="container">
+      <div class="glass-card emergency-card-container section-padding" style="padding: 3rem 2.5rem;">
+        <div class="emergency-header-alert">
+          <div>
+            <span class="section-badge" style="background: rgba(239, 68, 68, 0.2); color: #EF4444; border-color: #EF4444;">
+              <i class="fa-solid fa-siren"></i> Rapid Alert System
+            </span>
+            <h2 class="section-title" style="margin-top: 0.5rem;">Emergency Response Center</h2>
+            <p style="color: var(--text-secondary);">Direct priority link to nearest emergency trauma care, live GPS dispatch, and automatic family notifications.</p>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 0.85rem; color: #EF4444; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Average Ambulance Dispatch ETA</span>
+            <div style="font-size: 2.2rem; font-weight: 900; color: #EF4444;">4 Mins 12 Secs</div>
+          </div>
+        </div>
+
+        <div class="sos-trigger-box">
+          <button class="big-sos-btn" onclick="triggerSOSModal()">
+            <i class="fa-solid fa-bell"></i>
+            <span>SOS</span>
+            <span class="sos-subtext">ONE TAP CARE</span>
+          </button>
+          <h3 style="font-weight: 700; font-size: 1.35rem; margin-top: 0.5rem;">Tap to Trigger Instant Medical SOS</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">Broadcasts live GPS location, medical history card & alerts nearest 3 emergency units.</p>
+        </div>
+
+        <div class="emergency-features-grid">
+          <div class="emergency-feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-truck-medical"></i></div>
+            <h4 style="font-weight: 700; margin-bottom: 0.3rem;">Ambulance Dispatch</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Real-time telemetry tracking & automated hospital notification.</p>
+          </div>
+
+          <div class="emergency-feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h4 style="font-weight: 700; margin-bottom: 0.3rem;">Live GPS Sharing</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Encrypted precise satellite coordinates sent directly to responders.</p>
+          </div>
+
+          <div class="emergency-feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-users"></i></div>
+            <h4 style="font-weight: 700; margin-bottom: 0.3rem;">Family Notification</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Instant SMS & Voice calls triggered to your key emergency contacts.</p>
+          </div>
+
+          <div class="emergency-feat-card">
+            <div class="feat-icon"><i class="fa-solid fa-hospital"></i></div>
+            <h4 style="font-weight: 700; margin-bottom: 0.3rem;">ICU Bed Finder</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Live ventilator & ICU bed availability check across nearest hospitals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. DOCTOR ALLOCATION SYSTEM
+       ========================================== -->
+  <section class="section-padding" id="doctors">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-user-doctor"></i> Verified Experts</div>
+        <h2 class="section-title">Specialist Allocation System</h2>
+        <p class="section-subtitle">Connect with top-rated medical specialists for online tele-consultation or priority in-clinic appointments.</p>
+      </div>
+
+      <div class="filter-tabs-wrapper">
+        <button class="filter-tab active" data-filter="all">All Specialists</button>
+        <button class="filter-tab" data-filter="physician">General Physician</button>
+        <button class="filter-tab" data-filter="cardiologist">Cardiologist</button>
+        <button class="filter-tab" data-filter="neurologist">Neurologist</button>
+        <button class="filter-tab" data-filter="dermatologist">Dermatologist</button>
+        <button class="filter-tab" data-filter="pediatrician">Pediatrician</button>
+        <button class="filter-tab" data-filter="orthopedic">Orthopedic</button>
+      </div>
+
+      <div class="doctors-grid" id="doctors-grid">
+        <!-- Doctor cards injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. MEDICINE MARKETPLACE & PRESCRIPTION OCR
+       ========================================== -->
+  <section class="section-padding" id="medicines">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-pills"></i> Smart Pharmacy</div>
+        <h2 class="section-title">Medicine & Healthcare Store</h2>
+        <p class="section-subtitle">Order genuine prescription medicines, upload prescriptions for instant AI scanning, or buy wellness products.</p>
+      </div>
+
+      <!-- Prescription Image OCR Dropzone -->
+      <div class="prescription-upload-box" onclick="simulatePrescriptionScan()">
+        <i class="fa-solid fa-file-medical" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+        <h4 style="font-weight: 700;">Drop Prescription Image Here or Click to Upload</h4>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);" id="ocr-status-label">Our Neural OCR will automatically extract medicine names & add to cart instantly.</p>
+      </div>
+
+      <div class="marketplace-controls">
+        <input type="text" class="med-search-input" id="med-search" placeholder="Search medicines, vitamins, diagnostic kits...">
+        <div class="filter-tabs-wrapper" style="margin-bottom:0;">
+          <button class="filter-tab active" data-medcat="all">All Items</button>
+          <button class="filter-tab" data-medcat="prescription">Prescription</button>
+          <button class="filter-tab" data-medcat="wellness">Wellness & Vitamins</button>
+          <button class="filter-tab" data-medcat="firstaid">First Aid & Care</button>
+        </div>
+      </div>
+
+      <div class="medicines-grid" id="medicines-grid">
+        <!-- Medicine cards injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6B. DIAGNOSTICS & LAB TESTS (NEW SECTION)
+       ========================================== -->
+  <section class="section-padding" id="labs">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-vial-virus"></i> Home Diagnostics</div>
+        <h2 class="section-title">At-Home Lab Tests & Full Body Checkups</h2>
+        <p class="section-subtitle">Certified phlebotomists collect samples from your home with NABL accredited digital report delivery within 12 hours.</p>
+      </div>
+
+      <div class="labs-grid">
+        <div class="glass-card lab-card">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--secondary); text-transform: uppercase;">Comprehensive</span>
+          <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 0.25rem;">Full Body Master Checkup</h3>
+          <div class="lab-price-tag">$49.00 <span style="font-size:0.85rem; text-decoration:line-through; color:var(--text-secondary);">$120</span></div>
+          <ul class="lab-features-list">
+            <li><i class="fa-solid fa-check"></i> 82 Vital Tests (CBC, Lipid, Liver, Kidney)</li>
+            <li><i class="fa-solid fa-check"></i> Free Home Sample Collection</li>
+            <li><i class="fa-solid fa-check"></i> Smart AI Health Trend Report</li>
+          </ul>
+          <button class="btn btn-primary btn-sm" onclick="bookLabTest('Full Body Master Checkup', 49.00)"><i class="fa-solid fa-vial"></i> Book Test</button>
+        </div>
+
+        <div class="glass-card lab-card">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--emergency); text-transform: uppercase;">Cardiovascular</span>
+          <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 0.25rem;">Advanced Cardiac Screening</h3>
+          <div class="lab-price-tag">$35.00 <span style="font-size:0.85rem; text-decoration:line-through; color:var(--text-secondary);">$85</span></div>
+          <ul class="lab-features-list">
+            <li><i class="fa-solid fa-check"></i> Lipid Profile, hs-CRP, HbA1c</li>
+            <li><i class="fa-solid fa-check"></i> Electrocardiogram (ECG) Home Kit</li>
+            <li><i class="fa-solid fa-check"></i> Cardiologist Consultation Included</li>
+          </ul>
+          <button class="btn btn-primary btn-sm" onclick="bookLabTest('Advanced Cardiac Screening', 35.00)"><i class="fa-solid fa-vial"></i> Book Test</button>
+        </div>
+
+        <div class="glass-card lab-card">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Endocrine</span>
+          <h3 style="font-size: 1.3rem; font-weight: 700; margin-top: 0.25rem;">Thyroid & Diabetes Profile</h3>
+          <div class="lab-price-tag">$29.00 <span style="font-size:0.85rem; text-decoration:line-through; color:var(--text-secondary);">$65</span></div>
+          <ul class="lab-features-list">
+            <li><i class="fa-solid fa-check"></i> T3, T4, TSH, Fasting Blood Sugar</li>
+            <li><i class="fa-solid fa-check"></i> Same-Day Digital PDF Results</li>
+            <li><i class="fa-solid fa-check"></i> Personalized Diet Plan Included</li>
+          </ul>
+          <button class="btn btn-primary btn-sm" onclick="bookLabTest('Thyroid & Diabetes Profile', 29.00)"><i class="fa-solid fa-vial"></i> Book Test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       7. PERSONAL HEALTH DASHBOARD & BMI CALCULATOR
+       ========================================== -->
+  <section class="section-padding" id="dashboard">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-chart-line"></i> Real-Time Telemetry</div>
+        <h2 class="section-title">Personal Health Dashboard & Metrics</h2>
+        <p class="section-subtitle">Continuous biometric telemetry, medication dose schedules, and instant BMI health calculator.</p>
+      </div>
+
+      <div class="dashboard-grid" style="margin-bottom: 2.5rem;">
+        <!-- Heart Rate -->
+        <div class="glass-card vital-widget">
+          <div class="widget-head">
+            <span style="font-weight: 600; color: var(--text-secondary);">Heart Rate</span>
+            <div class="widget-icon icon-hr"><i class="fa-solid fa-heartbeat"></i></div>
+          </div>
+          <div class="widget-value-big" id="dash-hr-val">72 <span style="font-size:1rem; font-weight:500;">BPM</span></div>
+          <div class="widget-status-pill"><i class="fa-solid fa-circle-check"></i> Normal Resting Rate</div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" style="width: 72%; background: var(--emergency);"></div>
+          </div>
+        </div>
+
+        <!-- Blood Pressure -->
+        <div class="glass-card vital-widget">
+          <div class="widget-head">
+            <span style="font-weight: 600; color: var(--text-secondary);">Blood Pressure</span>
+            <div class="widget-icon icon-bp"><i class="fa-solid fa-droplet"></i></div>
+          </div>
+          <div class="widget-value-big">120/80 <span style="font-size:1rem; font-weight:500;">mmHg</span></div>
+          <div class="widget-status-pill"><i class="fa-solid fa-circle-check"></i> Optimal Pressure</div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" style="width: 80%; background: var(--primary);"></div>
+          </div>
+        </div>
+
+        <!-- Oxygen Level -->
+        <div class="glass-card vital-widget">
+          <div class="widget-head">
+            <span style="font-weight: 600; color: var(--text-secondary);">Oxygen Saturation</span>
+            <div class="widget-icon icon-spo2"><i class="fa-solid fa-lungs"></i></div>
+          </div>
+          <div class="widget-value-big">99% <span style="font-size:1rem; font-weight:500;">SpO2</span></div>
+          <div class="widget-status-pill"><i class="fa-solid fa-circle-check"></i> Fully Oxygenated</div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" style="width: 99%; background: var(--secondary);"></div>
+          </div>
+        </div>
+
+        <!-- Sleep Score -->
+        <div class="glass-card vital-widget">
+          <div class="widget-head">
+            <span style="font-weight: 600; color: var(--text-secondary);">Sleep Quality</span>
+            <div class="widget-icon icon-sleep"><i class="fa-solid fa-bed"></i></div>
+          </div>
+          <div class="widget-value-big">8.2 <span style="font-size:1rem; font-weight:500;">Hours</span></div>
+          <div class="widget-status-pill"><i class="fa-solid fa-moon"></i> Deep REM Sleep Rested</div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" style="width: 88%; background: #8B5CF6;"></div>
+          </div>
+        </div>
+
+        <!-- Stress Level -->
+        <div class="glass-card vital-widget">
+          <div class="widget-head">
+            <span style="font-weight: 600; color: var(--text-secondary);">Stress Index</span>
+            <div class="widget-icon icon-stress"><i class="fa-solid fa-brain"></i></div>
+          </div>
+          <div class="widget-value-big" id="dash-stress-val">18/100</div>
+          <div class="widget-status-pill"><i class="fa-solid fa-face-smile"></i> Relaxed State</div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="dash-stress-bar" style="width: 18%; background: var(--warning);"></div>
+          </div>
+        </div>
+
+        <!-- Water Intake -->
+        <div class="glass-card vital-widget">
+          <div class="widget-head">
+            <span style="font-weight: 600; color: var(--text-secondary);">Water Hydration</span>
+            <div class="widget-icon icon-water"><i class="fa-solid fa-glass-water"></i></div>
+          </div>
+          <div class="widget-value-big" id="water-val">2.2 <span style="font-size:1rem; font-weight:500;">/ 3.0 L</span></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem;">
+            <span class="widget-status-pill">73% Daily Goal</span>
+            <button class="btn btn-secondary btn-sm" onclick="addWater()" style="padding: 0.2rem 0.6rem; font-size: 0.75rem;">+ 250ml</button>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="water-bar" style="width: 73%; background: var(--accent);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BMI Health Calculator & Pill Tracker Section -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem;">
+        <!-- BMI Calculator Card -->
+        <div class="glass-card vital-widget">
+          <h4 style="font-weight: 700; margin-bottom: 1rem;"><i class="fa-solid fa-calculator" style="color:var(--primary);"></i> Smart BMI Calculator</h4>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <label style="font-size:0.8rem; color:var(--text-secondary);">Height (cm)</label>
+              <input type="number" id="bmi-height" value="175" class="symptom-input" style="padding:0.6rem;">
+            </div>
+            <div>
+              <label style="font-size:0.8rem; color:var(--text-secondary);">Weight (kg)</label>
+              <input type="number" id="bmi-weight" value="70" class="symptom-input" style="padding:0.6rem;">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="calculateBMI()" style="margin-bottom: 1rem;">Calculate BMI</button>
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">Calculated BMI</div>
+              <div style="font-size:1.6rem; font-weight:800; color:var(--accent);" id="bmi-result-val">22.9</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="risk-badge" id="bmi-status-badge" style="background:var(--accent-light); color:var(--accent);">Normal Weight</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medication Pill Schedule Reminder -->
+        <div class="glass-card vital-widget">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 1rem;">
+            <h4 style="font-weight: 700;"><i class="fa-solid fa-pills" style="color:var(--secondary);"></i> Today's Pill Schedule</h4>
+            <span style="font-size:0.8rem; color:var(--accent);"><i class="fa-solid fa-fire"></i> 7 Day Streak</span>
+          </div>
+          <div>
+            <div class="pill-reminder-item">
+              <div>
+                <strong style="font-size:0.9rem;">Multi-Vitamin D3</strong>
+                <div style="font-size:0.75rem; color:var(--text-secondary);">Morning after breakfast • 09:00 AM</div>
+              </div>
+              <input type="checkbox" class="pill-checkbox" checked>
+            </div>
+            <div class="pill-reminder-item">
+              <div>
+                <strong style="font-size:0.9rem;">Omega-3 Fish Oil</strong>
+                <div style="font-size:0.75rem; color:var(--text-secondary);">After lunch • 02:00 PM</div>
+              </div>
+              <input type="checkbox" class="pill-checkbox">
+            </div>
+            <div class="pill-reminder-item">
+              <div>
+                <strong style="font-size:0.9rem;">Magnesium Glycinate</strong>
+                <div style="font-size:0.75rem; color:var(--text-secondary);">Before sleep • 10:00 PM</div>
+              </div>
+              <input type="checkbox" class="pill-checkbox">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       8. HEALTH KNOWLEDGE HUB
+       ========================================== -->
+  <section class="section-padding" id="knowledge">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-book-medical"></i> Verified Medical Insights</div>
+        <h2 class="section-title">Health Knowledge Hub</h2>
+        <p class="section-subtitle">Evidence-based medical articles, preventive nutrition guides, and wellness tips curated by certified doctors.</p>
+      </div>
+
+      <div class="knowledge-grid">
+        <div class="glass-card article-card">
+          <div class="article-banner" style="background: linear-gradient(135deg, #10B981, #059669);">
+            <i class="fa-solid fa-apple-whole"></i>
+            <span class="article-cat-tag">Nutrition</span>
+          </div>
+          <div class="article-content">
+            <h3 class="article-title">The Anti-Inflammatory Diet: Foods That Heal Your Gut</h3>
+            <p class="article-excerpt">Discover how omega-3 fatty acids, polyphenols, and fermented foods boost cellular repair and lower chronic systemic inflammation.</p>
+            <button class="btn btn-secondary btn-sm" onclick="openArticleModal('Nutrition Guide', 'Detailed insights on anti-inflammatory superfoods...')">Read Article</button>
+          </div>
+        </div>
+
+        <div class="glass-card article-card">
+          <div class="article-banner" style="background: linear-gradient(135deg, #2563EB, #06B6D4);">
+            <i class="fa-solid fa-dumbbell"></i>
+            <span class="article-cat-tag">Fitness</span>
+          </div>
+          <div class="article-content">
+            <h3 class="article-title">Zone 2 Cardio & Cardiovascular Longevity Protocol</h3>
+            <p class="article-excerpt">How low-intensity steady-state aerobic training enhances mitochondrial density and significantly delays cardiac aging.</p>
+            <button class="btn btn-secondary btn-sm" onclick="openArticleModal('Fitness Longevity', 'Scientific breakdown of Zone 2 training...')">Read Article</button>
+          </div>
+        </div>
+
+        <div class="glass-card article-card">
+          <div class="article-banner" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9);">
+            <i class="fa-solid fa-brain"></i>
+            <span class="article-cat-tag">Mental Health</span>
+          </div>
+          <div class="article-content">
+            <h3 class="article-title">Managing Chronic Stress Through Vagus Nerve Activation</h3>
+            <p class="article-excerpt">Practical breathwork and biofeedback techniques to instantly shift your nervous system into parasympathetic recovery mode.</p>
+            <button class="btn btn-secondary btn-sm" onclick="openArticleModal('Mental Health', 'Vagus nerve stimulation techniques...')">Read Article</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       9. AI HEALTH COACH (CHATBOT WITH VOICE)
+       ========================================== -->
+  <section class="section-padding" id="coach">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-comments"></i> 24/7 Intelligent Assistant</div>
+        <h2 class="section-title">Interactive AI Health Coach</h2>
+        <p class="section-subtitle">Ask questions about fitness, personalized diet plans, medication dosages, or stress management in real time with text or voice.</p>
+      </div>
+
+      <div class="glass-card chat-container-card">
+        <div class="chat-header">
+          <div class="coach-info">
+            <div class="coach-avatar">
+              <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+            <div>
+              <h4 style="font-weight: 700;">Guardian AI Coach</h4>
+              <span style="font-size: 0.8rem; color: var(--accent);"><i class="fa-solid fa-circle" style="font-size:0.5rem;"></i> Active Neural Agent</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-secondary btn-sm" onclick="toggleAudioSpeech()" id="audio-speech-btn" title="Toggle Voice Response Synthesis">
+              <i class="fa-solid fa-volume-high"></i> Voice Output
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="clearChat()"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+          </div>
+        </div>
+
+        <div class="chat-messages-area" id="chat-messages">
+          <div class="chat-msg bot">
+            <div class="msg-bubble">
+              Hello! I am your <strong>AI Health Coach</strong>. How can I assist your wellness goals or health questions today?
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-prompt-chips">
+          <span class="prompt-chip" onclick="sendQuickChat('Suggest a 7-day immunity boosting meal plan')">🥗 Immunity Diet Plan</span>
+          <span class="prompt-chip" onclick="sendQuickChat('How can I lower my resting heart rate?')">🫀 Lower Heart Rate</span>
+          <span class="prompt-chip" onclick="sendQuickChat('What are effective exercises for lower back pain?')">🧘 Back Pain Relief</span>
+          <span class="prompt-chip" onclick="sendQuickChat('Best supplements for deep REM sleep')">🌙 Sleep Supplements</span>
+        </div>
+
+        <div class="chat-input-area">
+          <input type="text" class="chat-input" id="chat-input" placeholder="Ask your AI health question..." onkeypress="handleChatEnter(event)">
+          <button class="voice-input-btn" id="chat-voice-btn" style="position:static;" onclick="startVoiceInput('chat-input', 'chat-voice-btn')">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          <button class="btn btn-primary" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       10. SMART WEARABLE INTEGRATION
+       ========================================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-watch-fitness"></i> Device Ecosystem</div>
+        <h2 class="section-title">Smart Wearable Sync</h2>
+        <p class="section-subtitle">Seamlessly connects with Apple Watch, Fitbit, Garmin, and Oura Ring for automated health anomaly alerts.</p>
+      </div>
+
+      <div class="wearables-grid">
+        <div class="glass-card wearable-card">
+          <div class="wearable-icon-box"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <h4 class="wearable-name">Apple Watch Series 9</h4>
+            <span class="wearable-status"><i class="fa-solid fa-circle-check"></i> Connected (94% Battery)</span>
+          </div>
+        </div>
+
+        <div class="glass-card wearable-card">
+          <div class="wearable-icon-box" style="color:var(--secondary); background:var(--secondary-light);"><i class="fa-solid fa-ring"></i></div>
+          <div>
+            <h4 class="wearable-name">Oura Ring Gen 3</h4>
+            <span class="wearable-status"><i class="fa-solid fa-circle-check"></i> Connected (88% Battery)</span>
+          </div>
+        </div>
+
+        <div class="glass-card wearable-card">
+          <div class="wearable-icon-box" style="color:var(--accent); background:var(--accent-light);"><i class="fa-solid fa-heart-pulse"></i></div>
+          <div>
+            <h4 class="wearable-name">Fitbit Sense 2</h4>
+            <span class="wearable-status" style="color: var(--text-secondary);"><i class="fa-solid fa-link-slash"></i> Standby Mode</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       11. TESTIMONIALS
+       ========================================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-star"></i> Trusted Impact</div>
+        <h2 class="section-title">Patient Success Stories</h2>
+        <p class="section-subtitle">Real experiences from patients whose emergency response and chronic care were transformed by AI Health Guardian.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="glass-card testimonial-card">
+          <div class="stars-row">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testi-quote">"The 1-Tap SOS feature saved my father during an acute cardiac event. The ambulance arrived in under 5 minutes with full access to his medical history."</p>
+          <div class="testi-author">
+            <div class="author-avatar" style="background:#2563EB; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;">RS</div>
+            <div>
+              <h5 style="font-weight:700;">Robert Sterling</h5>
+              <span style="font-size:0.8rem; color:var(--text-secondary);">Verified Caregiver</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card testimonial-card">
+          <div class="stars-row">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testi-quote">"The AI Symptom Checker correctly flagged my subtle thyroid flare symptoms when two clinics missed it. Connect with a specialist in under 10 minutes!"</p>
+          <div class="testi-author">
+            <div class="author-avatar" style="background:#06B6D4; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;">EC</div>
+            <div>
+              <h5 style="font-weight:700;">Elena Chen</h5>
+              <span style="font-size:0.8rem; color:var(--text-secondary);">Premium Member</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card testimonial-card">
+          <div class="stars-row">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testi-quote">"Having vitals tracking, instant medicine delivery, and doctor consultations under one sleek interface makes managing diabetes so straightforward."</p>
+          <div class="testi-author">
+            <div class="author-avatar" style="background:#10B981; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;">MP</div>
+            <div>
+              <h5 style="font-weight:700;">Marcus Patel</h5>
+              <span style="font-size:0.8rem; color:var(--text-secondary);">Family Plan Member</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       12. SUBSCRIPTION PLANS
+       ========================================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-crown"></i> Membership Plans</div>
+        <h2 class="section-title">Simple Transparent Pricing</h2>
+        <p class="section-subtitle">Choose the right tier for individual health security or comprehensive family emergency protection.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free Plan -->
+        <div class="glass-card pricing-card">
+          <h3 style="font-size: 1.35rem; font-weight: 700;">Basic Starter</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">Essential AI health checking</p>
+          <div class="plan-price">$0 <span style="font-size: 1rem; font-weight: 400; color: var(--text-secondary);">/ month</span></div>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-check"></i> Basic AI Symptom Checking</li>
+            <li><i class="fa-solid fa-check"></i> Standard Doctor Search</li>
+            <li><i class="fa-solid fa-check"></i> Medicine Store Access</li>
+            <li style="opacity: 0.4;"><i class="fa-solid fa-xmark" style="color:var(--text-secondary);"></i> 24/7 Priority Emergency SOS</li>
+            <li style="opacity: 0.4;"><i class="fa-solid fa-xmark" style="color:var(--text-secondary);"></i> Wearable Sync Telemetry</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;">Get Started</button>
+        </div>
+
+        <!-- Premium Plan (Highlighted) -->
+        <div class="glass-card pricing-card featured">
+          <span class="popular-badge">Most Popular</span>
+          <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--primary);">Guardian Premium</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">Full AI power & emergency safety</p>
+          <div class="plan-price">$19 <span style="font-size: 1rem; font-weight: 400; color: var(--text-secondary);">/ month</span></div>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-check"></i> Unlimited Neural Symptom Analysis</li>
+            <li><i class="fa-solid fa-check"></i> 1-Tap Priority Emergency SOS Dispatch</li>
+            <li><i class="fa-solid fa-check"></i> 24/7 AI Health Coach Assistant</li>
+            <li><i class="fa-solid fa-check"></i> Live Wearable Bio-Sync & Alerts</li>
+            <li><i class="fa-solid fa-check"></i> 15% Off Medicine Marketplace</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;">Upgrade to Premium</button>
+        </div>
+
+        <!-- Family Plan -->
+        <div class="glass-card pricing-card">
+          <h3 style="font-size: 1.35rem; font-weight: 700;">Family Guardian</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">Covers up to 6 family members</p>
+          <div class="plan-price">$49 <span style="font-size: 1rem; font-weight: 400; color: var(--text-secondary);">/ month</span></div>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-check"></i> Everything in Premium Plan</li>
+            <li><i class="fa-solid fa-check"></i> Up to 6 Individual Health Accounts</li>
+            <li><i class="fa-solid fa-check"></i> Multi-Contact Family Emergency Sync</li>
+            <li><i class="fa-solid fa-check"></i> Priority Specialist Appointments</li>
+            <li><i class="fa-solid fa-check"></i> Dedicated Medical Case Manager</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;">Choose Family Plan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       13. CALL TO ACTION
+       ========================================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="glass-card cta-box" style="border-radius: var(--radius-lg);">
+        <h2 style="font-size: 2.75rem; font-weight: 800; margin-bottom: 1rem;" class="text-gradient">Start Your Smart Healthcare Journey Today</h2>
+        <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 650px; margin: 0 auto 2.25rem auto;">
+          Experience peace of mind with 24/7 AI diagnosis, instant doctor consultations, and lightning-fast emergency response.
+        </p>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 1.25rem; flex-wrap: wrap;">
+          <a href="#symptoms" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Get Started Free</a>
+          <a href="#doctors" class="btn btn-secondary"><i class="fa-solid fa-calendar-check"></i> Book Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       14. FOOTER
+       ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand-logo" style="margin-bottom: 1rem; inline-flex;">
+            <div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <span>AI Health <span class="text-gradient">Guardian</span></span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6;">
+            Next-generation healthcare ecosystem fusing artificial intelligence, rapid emergency response, and personalized telemedicine.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="#symptoms">AI Symptom Checker</a></li>
+            <li><a href="#emergency">Emergency Response SOS</a></li>
+            <li><a href="#doctors">Doctor Allocation</a></li>
+            <li><a href="#medicines">Medicine Store</a></li>
+            <li><a href="#labs">Home Lab Diagnostics</a></li>
+            <li><a href="#dashboard">Live Vitals Telemetry</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Specialties</h4>
+          <ul class="footer-links">
+            <li><a href="#doctors">General Physicians</a></li>
+            <li><a href="#doctors">Cardiologists</a></li>
+            <li><a href="#doctors">Neurologists</a></li>
+            <li><a href="#doctors">Dermatologists</a></li>
+            <li><a href="#doctors">Pediatricians</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#knowledge">Health Knowledge Hub</a></li>
+            <li><a href="#coach">AI Coach Assistant</a></li>
+            <li><a href="#" onclick="openHealthCardModal()">Digital Medical ID Pass</a></li>
+            <li><a href="#">Clinical Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Emergency Hotline</h4>
+          <div style="font-size: 1.35rem; font-weight: 800; color: #EF4444; margin-bottom: 0.5rem;">
+            <i class="fa-solid fa-phone-volume"></i> 911 / 112
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary);">Direct priority toll-free emergency trauma link available 24/7/365.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 AI Health Guardian Inc. All rights reserved. Designed for Next-Gen Smart Healthcare.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODALS & DRAWERS
+       ========================================== -->
+
+  <!-- Emergency SOS Siren Modal -->
+  <div class="modal-overlay" id="sos-modal">
+    <div class="glass-card modal-content" style="text-align: center; border: 2px solid var(--emergency); max-width: 500px;">
+      <span class="modal-close-btn" onclick="closeSOSModal()"><i class="fa-solid fa-xmark"></i></span>
+      <div style="font-size: 3.5rem; color: var(--emergency); animation: heartbeat 1s infinite ease-in-out; margin-bottom: 1rem;">
+        <i class="fa-solid fa-siren-on"></i>
+      </div>
+      <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--emergency);">EMERGENCY SOS ACTIVATED</h3>
+      <p style="color: var(--text-secondary); margin: 0.5rem 0 1.5rem 0; font-size: 0.95rem;">
+        Dispatching nearest emergency ambulance unit to your current location...
+      </p>
+
+      <div style="background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; border: 1px solid rgba(239, 68, 68, 0.3);">
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.4rem;">
+          <span>Simulated GPS Location:</span>
+          <strong style="color:var(--text-primary);">37.7749° N, 122.4194° W</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.4rem;">
+          <span>Assigned Trauma Unit:</span>
+          <strong style="color:var(--text-primary);">Unit 402 - City General Hospital</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+          <span>Ambulance Estimated Arrival:</span>
+          <strong style="color:var(--emergency); font-size:1.1rem;">3 Mins 45 Secs</strong>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem;">
+        <button class="btn btn-emergency" style="flex: 1;" onclick="confirmSOSCall()"><i class="fa-solid fa-phone"></i> Call Driver</button>
+        <button class="btn btn-secondary" style="flex: 1;" onclick="closeSOSModal()">Cancel Alarm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teleconsultation Video Call Modal -->
+  <div class="modal-overlay" id="videocall-modal">
+    <div class="glass-card modal-content" style="max-width: 900px; padding: 1.5rem;">
+      <span class="modal-close-btn" onclick="closeVideoCallModal()"><i class="fa-solid fa-xmark"></i></span>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 1rem;">
+        <div>
+          <h3 style="font-size: 1.3rem; font-weight: 800;" id="call-doc-name">Dr. Sarah Jenkins</h3>
+          <span style="font-size: 0.85rem; color: var(--accent);"><i class="fa-solid fa-circle" style="font-size:0.5rem;"></i> Encrypted Tele-Video Consultation Active</span>
+        </div>
+        <div style="font-size: 0.9rem; font-weight: 700; color: var(--primary);" id="call-timer">00:45</div>
+      </div>
+
+      <div class="video-call-grid">
+        <div class="video-screen-main">
+          <!-- Main Doctor Canvas / Simulated Feed -->
+          <canvas id="doctor-video-canvas" width="600" height="380" style="width:100%; height:100%; border-radius:var(--radius-md);"></canvas>
+          
+          <!-- Floating Self View Video -->
+          <div class="video-screen-self">
+            <video id="self-webcam-video" autoplay muted playsinline style="width:100%; height:100%; object-fit:cover;"></video>
+            <div style="position:absolute; bottom:4px; left:4px; font-size:0.65rem; color:#fff; background:rgba(0,0,0,0.6); padding:1px 4px; border-radius:2px;">You (Patient)</div>
+          </div>
+        </div>
+
+        <!-- Live Call Prescription & Notes Sidebar -->
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); display:flex; flex-direction:column;">
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;"><i class="fa-solid fa-file-prescription" style="color:var(--primary);"></i> Doctor Notes</h4>
+          <div style="flex:1; font-size:0.8rem; color:var(--text-secondary); line-height:1.5;" id="call-notes-body">
+            • Patient reports mild fatigue.<br>
+            • Blood pressure optimal (120/80).<br>
+            • Prescribed Hydration & Vitamin D3.<br>
+            • Follow-up in 14 days.
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%; margin-top:0.75rem;" onclick="alert('📄 Digital Prescription PDF downloaded to your device!')">Download Prescription</button>
+        </div>
+      </div>
+
+      <div class="call-controls-bar">
+        <button class="call-btn" title="Mute Audio"><i class="fa-solid fa-microphone"></i></button>
+        <button class="call-btn" title="Toggle Camera"><i class="fa-solid fa-video"></i></button>
+        <button class="call-btn hangup" title="End Teleconsultation" onclick="closeVideoCallModal()"><i class="fa-solid fa-phone-slash"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital Emergency Health Card Modal -->
+  <div class="modal-overlay" id="healthcard-modal">
+    <div class="glass-card modal-content" style="max-width: 520px;">
+      <span class="modal-close-btn" onclick="closeHealthCardModal()"><i class="fa-solid fa-xmark"></i></span>
+      <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1.25rem;"><i class="fa-solid fa-id-card" style="color:var(--primary);"></i> Digital Emergency Medical ID</h3>
+      
+      <div class="health-card-preview">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 1.5rem;">
+          <div>
+            <div style="font-size:0.75rem; color:var(--secondary); font-weight:700; text-transform:uppercase;">AI Health Guardian Pass</div>
+            <h3 style="font-size:1.4rem; font-weight:800; color:#fff;">Alex Mercer</h3>
+            <span style="font-size:0.8rem; color:var(--text-dark-secondary);">ID: #HG-9082-2026</span>
+          </div>
+          <div class="health-card-qr">
+            <!-- Simulated QR Code SVG -->
+            <svg viewBox="0 0 100 100" style="width:100%; height:100%; fill:#0F172A;">
+              <rect x="0" y="0" width="30" height="30" />
+              <rect x="70" y="0" width="30" height="30" />
+              <rect x="0" y="70" width="30" height="30" />
+              <rect x="10" y="10" width="10" height="10" fill="#fff"/>
+              <rect x="80" y="10" width="10" height="10" fill="#fff"/>
+              <rect x="10" y="80" width="10" height="10" fill="#fff"/>
+              <rect x="40" y="40" width="20" height="20" />
+              <rect x="20" y="40" width="10" height="20" />
+              <rect x="60" y="20" width="20" height="10" />
+              <rect x="40" y="70" width="30" height="20" />
+            </svg>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.75rem; background:rgba(0,0,0,0.3); padding:0.85rem; border-radius:var(--radius-sm); font-size:0.8rem; color:#fff;">
+          <div>
+            <span style="color:var(--text-dark-secondary); display:block; font-size:0.7rem;">Blood Type</span>
+            <strong style="color:var(--emergency);">O Positive</strong>
+          </div>
+          <div>
+            <span style="color:var(--text-dark-secondary); display:block; font-size:0.7rem;">Allergies</span>
+            <strong>Penicillin</strong>
+          </div>
+          <div>
+            <span style="color:var(--text-dark-secondary); display:block; font-size:0.7rem;">Organ Donor</span>
+            <strong style="color:var(--accent);">YES</strong>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; margin-top:1.25rem;" onclick="alert('📲 Emergency Pass saved to Apple Wallet / Google Pay!')">
+        <i class="fa-solid fa-download"></i> Save to Digital Wallet
+      </button>
+    </div>
+  </div>
+
+  <!-- Doctor Booking Modal -->
+  <div class="modal-overlay" id="booking-modal">
+    <div class="glass-card modal-content" style="max-width: 550px;">
+      <span class="modal-close-btn" onclick="closeBookingModal()"><i class="fa-solid fa-xmark"></i></span>
+      <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem;" id="modal-doc-name">Book Doctor Consultation</h3>
+      <p style="color: var(--secondary); font-size: 0.9rem; margin-bottom: 1.5rem;" id="modal-doc-spec">Specialization</p>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+        <div style="margin-bottom: 1rem;">
+          <label style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.4rem;">Select Date</label>
+          <input type="date" required class="symptom-input" style="padding:0.75rem;" id="book-date">
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.4rem;">Time Slot</label>
+          <select required class="symptom-input" style="padding:0.75rem;" id="book-time">
+            <option value="10:00 AM">10:00 AM - Today</option>
+            <option value="02:30 PM">02:30 PM - Today</option>
+            <option value="05:15 PM">05:15 PM - Today</option>
+            <option value="11:00 AM">11:00 AM - Tomorrow</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.4rem;">Reason / Primary Symptom</label>
+          <textarea class="symptom-input" style="padding:0.75rem; height:80px; resize:none;" id="book-reason" placeholder="Briefly describe your health concern..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-calendar-check"></i> Confirm Appointment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Article View Modal -->
+  <div class="modal-overlay" id="article-modal">
+    <div class="glass-card modal-content" style="max-width: 650px;">
+      <span class="modal-close-btn" onclick="closeArticleModal()"><i class="fa-solid fa-xmark"></i></span>
+      <h3 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem;" id="article-modal-title">Article Title</h3>
+      <div style="font-size: 0.85rem; color: var(--secondary); margin-bottom: 1.25rem;">Curated by Medical Advisory Board</div>
+      <p style="color: var(--text-secondary); line-height: 1.7;" id="article-modal-body">
+        Article content details...
+      </p>
+      <button class="btn btn-secondary" style="margin-top: 1.5rem;" onclick="closeArticleModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Pharmacy Cart Slide-out Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3 style="font-size: 1.2rem; font-weight: 700;"><i class="fa-solid fa-bag-shopping" style="color:var(--primary);"></i> Pharmacy Cart</h3>
+      <span class="modal-close-btn" style="position:static;" onclick="toggleCartDrawer()"><i class="fa-solid fa-xmark"></i></span>
+    </div>
+    <div class="cart-items-list" id="cart-items-list">
+      <div style="text-align: center; color: var(--text-secondary); margin-top: 3rem;">
+        <i class="fa-solid fa-cart-flatbed" style="font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+        <p>Your cart is empty.</p>
+      </div>
+    </div>
+    <div style="padding: 1.5rem; border-top: 1px solid var(--border-color); background: rgba(0,0,0,0.2);">
+      <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem;">
+        <span>Total:</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="checkoutCart()"><i class="fa-solid fa-credit-card"></i> Proceed to Delivery Checkout</button>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" title="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- Custom JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
